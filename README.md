@@ -8,7 +8,7 @@ Pokédex con lista de favoritos, construida para la prueba técnica de Front End
 |---|---|
 | **Vue 3** (`<script setup>`, Composition API) + **TypeScript** | Framework pedido en el enunciado; Composition API + TS da mejor tipado e inferencia en composables/stores que Options API. |
 | **Vite** | Scaffolding y dev server estándar del ecosistema Vue actual. |
-| **Vue Router 4** | Rutas anidadas: un layout con bottom nav envuelve Pokedex/Detalle/Favoritos/Regiones/Perfil, mientras Splash y Onboarding quedan fuera de ese layout. |
+| **Vue Router 4** | Rutas anidadas: `MainLayout` envuelve Pokedex/Detalle/Favoritos/Regiones/Perfil con la navegación (bottom nav en mobile, sidebar en desktop), mientras Splash y Onboarding quedan fuera de ese layout. |
 | **Pinia** + `pinia-plugin-persistedstate` | Store de Vue pedido explícitamente para favoritos; el plugin de persistencia evita escribir a mano el `watch` + `localStorage.setItem`/`getItem`. |
 | **Tailwind CSS** | Permite igualar con precisión spacing/colores/tipografía del diseño sin escribir CSS a mano por componente. |
 | **`fetch` nativo** envuelto en `services/http.ts` | Solo se consumen 2 endpoints; una librería HTTP (axios) no se justifica. El wrapper da timeout, parseo JSON y un único tipo de error (`HttpError`). |
@@ -63,13 +63,27 @@ src/
   components/
     ui/       # BaseButton, BaseInput, BaseModal, TypeBadge, PokeballSpinner, EmptyState...
     pokemon/  # PokemonCard, PokemonList, FavoriteCard, FilterModal
-    layout/   # BottomNav
+    layout/   # BottomNav (mobile), SideNav (desktop), navTabs.ts (tabs compartidas por ambos)
+  layouts/
+    MainLayout.vue           # arma el shell con nav + <RouterView />
   views/      # SplashView, OnboardingView, PokedexView, PokemonDetailView, FavoritesView, ComingSoonView
 ```
 
 Separación deliberada: `pokemon.store` es solo una **caché** (single responsibility); la orquestación de paginación/búsqueda/filtro vive en el composable `usePokemonBrowser`, no en el store — así el store se puede reutilizar (p. ej. en el detalle) sin arrastrar el estado de un listado concreto.
 
-`Regiones` y `Perfil` reutilizan el mismo componente `ComingSoonView.vue` (DRY) parametrizado por `route.meta.title`, tal como se ven en el diseño ("¡Muy pronto disponible!").
+`Regiones` y `Perfil` reutilizan el mismo componente `ComingSoonView.vue` (DRY) parametrizado por `route.meta.title`, tal como se ven en el diseño ("¡Muy pronto disponible!"). El mismo criterio aplica a `navTabs.ts`: la lista de tabs vive en un solo lugar y la consumen tanto `BottomNav` como `SideNav`.
+
+## Responsive: de mobile a desktop
+
+El diseño de Figma era mobile-only (una tarjeta de 430px). Lo adapté a desktop/web sin tocar la experiencia mobile — por debajo del breakpoint `md` (768px) todo se ve igual que en el diseño original:
+
+- **Navegación**: bottom nav en mobile → sidebar fijo en desktop (`SideNav.vue`), compartiendo la misma fuente de tabs.
+- **Listas** (Pokedex/Favoritos): de una columna a una grilla responsive (hasta 4 columnas en pantallas grandes).
+- **Detalle**: de apilado a dos columnas (hero fijo a la izquierda, info a la derecha) desde `md`.
+- **Modal de filtro**: de hoja inferior (bottom sheet) a diálogo centrado desde `md`.
+- **Favoritos**: el swipe-to-delete (gesto táctil) se complementa con un botón de eliminar siempre visible en desktop, ya que arrastrar con mouse no es un patrón descubrible.
+
+Todo resuelto con clases responsive de Tailwind (`md:`, `lg:`, `xl:`) — mismo componente, sin JavaScript adicional ni breakpoints manejados a mano.
 
 ## Cómo correr el proyecto
 
@@ -90,4 +104,5 @@ npm run type-check    # solo type-check
 - Detalle: peso/altura/exp. base/habilidad, estadísticas base, debilidades, favorito y **compartir** (copia `Nombre, Tipo(s), Peso, Altura, Habilidad` al portapapeles).
 - Favoritos: persistidos en el store de Vue (localStorage), swipe-to-delete.
 - Regiones / Perfil: placeholders "Próximamente" fieles al diseño.
+- Responsive: sidebar + grilla multi-columna en desktop, manteniendo intacta la experiencia mobile original (ver sección "Responsive" arriba).
 - Unit tests sobre stores, servicio de API, composable de paginación/búsqueda/filtro, utilidades y componentes clave (`PokemonCard`, `FilterModal`).
