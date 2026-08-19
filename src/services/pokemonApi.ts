@@ -15,11 +15,6 @@ export interface PokemonIndexEntry extends PokemonListItem {
   id: number
 }
 
-/**
- * The full name/url index (~1300 entries, no sprites/types) — a single
- * lightweight call used to power search and pagination without ever
- * fetching every Pokémon's detail up front. See README for the rationale.
- */
 export async function getPokemonIndex(): Promise<PokemonIndexEntry[]> {
   const response = await getJson<PokemonListResponse>(`${BASE_URL}/pokemon?limit=100000&offset=0`)
   return response.results.map((item) => ({ ...item, id: extractIdFromUrl(item.url) }))

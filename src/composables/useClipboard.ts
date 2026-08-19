@@ -12,7 +12,6 @@ function fallbackCopy(text: string): void {
   document.body.removeChild(textarea)
 }
 
-/** Copies text to the clipboard, with a legacy fallback for insecure/older contexts. */
 export function useClipboard() {
   const copied = ref(false)
   let resetTimer: ReturnType<typeof setTimeout> | undefined
@@ -23,7 +22,6 @@ export function useClipboard() {
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable')
         await navigator.clipboard.writeText(text)
       } catch {
-        // Insecure context, missing permission, or unsupported API — fall back.
         fallbackCopy(text)
       }
       copied.value = true

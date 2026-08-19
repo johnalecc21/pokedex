@@ -2,7 +2,6 @@ import { ref } from 'vue'
 
 const ACTION_WIDTH = 80
 
-/** Horizontal swipe-to-reveal-delete gesture via pointer events (no extra deps). */
 export function useSwipeToDelete(threshold = ACTION_WIDTH / 2) {
   const translateX = ref(0)
   const isDragging = ref(false)

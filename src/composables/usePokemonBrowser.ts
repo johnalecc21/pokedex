@@ -3,15 +3,8 @@ import { usePokemonStore } from '@/stores/pokemon.store'
 import type { PokemonDetail, PokemonTypeName } from '@/types/pokemon'
 
 const PAGE_SIZE = 20
-// Safety cap per loadMore() call so a rare type filter can't trigger an
-// unbounded burst of detail requests in one go — scrolling again resumes.
 const MAX_SCANNED_PER_CALL = 200
 
-/**
- * Orchestrates browsing the Pokémon index: pagination, client-side search
- * (by name) and client-side type filtering, fetching only the Pokémon
- * details actually needed to render the current page (see README for why).
- */
 export function usePokemonBrowser() {
   const pokemonStore = usePokemonStore()
 

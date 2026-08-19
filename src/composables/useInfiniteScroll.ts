@@ -1,6 +1,5 @@
 import { onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 
-/** Calls `onIntersect` whenever the returned `sentinel` element enters the viewport. */
 export function useInfiniteScroll(onIntersect: () => void): { sentinel: Ref<Element | null> } {
   const sentinel = ref<Element | null>(null)
   let observer: IntersectionObserver | null = null

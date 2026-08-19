@@ -1,5 +1,3 @@
-// Raw shapes returned by pokeapi.co — kept close to the API response so the
-// mapping layer (services/pokemonApi.ts) is the single place that knows about it.
 
 export interface PokemonListItem {
   name: string
@@ -73,7 +71,6 @@ export const POKEMON_TYPES = [
 
 export type PokemonTypeName = (typeof POKEMON_TYPES)[number]
 
-// --- Domain model used across the app (decoupled from the raw API shape) ---
 
 export interface PokemonSummary {
   id: number

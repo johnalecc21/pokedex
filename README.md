@@ -4,13 +4,13 @@ App de Pokédex con lista de favoritos, hecha para la prueba técnica de Global6
 
 ## Por qué elegí cada cosa
 
-Vue 3 era obligatorio por el enunciado, así que ahí no había mucho que decidir. El resto del stack sí lo fui armando a propósito:
+Vue 3 era obligatorio por el enunciado. El resto del stack sí lo fui armando a propósito:
 
 **TypeScript** en vez de JS puro. La respuesta de PokeAPI trae bastantes campos por Pokémon (sprites, stats, abilities, types...), y prefiero que el editor me avise si en algún lado escribo mal un nombre de campo, en vez de enterarme con la consola del navegador abierta.
 
 **Composition API con `<script setup>`**, no Options API. Es lo que recomienda Vue 3 para proyectos nuevos, y sobre todo me deja sacar lógica repetida a composables — toda la paginación/búsqueda/filtro de la Pokedex vive en un solo `usePokemonBrowser.ts` en vez de estar copiada en cada vista que la necesita.
 
-**Pinia**, tal cual pedía el enunciado ("persistas la data en el store de Vue"). Para los favoritos uso `pinia-plugin-persistedstate`, que sincroniza el store con localStorage solo; me ahorré escribir el watch a mano.
+**Pinia**, tal cual pedía el enunciado ("persistas la data en el store de Vue"). Para los favoritos uso `pinia-plugin-persistedstate`, que sincroniza el store con localStorage solo;
 
 **Tailwind** para los estilos. Con un diseño que hay que igualar con cierta precisión (spacing, colores por tipo de Pokémon, etc.) me resultó más rápido que ir armando archivos .css por componente.
 
@@ -18,7 +18,7 @@ Vue 3 era obligatorio por el enunciado, así que ahí no había mucho que decidi
 
 **Vitest** para los tests porque ya viene integrado con Vite, cero configuración extra.
 
-Para los íconos usé `@lucide/vue`. Un detalle importante acá: no tuve acceso de *edición* al archivo de Figma que me compartieron (era de solo lectura), así que no pude exportar los assets originales del diseño. Terminé reconstruyendo las pantallas a partir de capturas que me pasaron, y en los lugares donde el diseño tenía ilustraciones custom (onboarding, estados vacíos, el "ghost" del error) usé íconos genéricos que se acercan a la idea pero no son una copia exacta.
+Para los íconos usé `@lucide/vue`.
 
 ## Lo de "pensar en gran cantidad de data"
 
