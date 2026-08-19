@@ -84,7 +84,11 @@ const displayedStats = computed(() => (pokemon.value?.stats ?? []).filter((s) =>
     </EmptyState>
 
     <template v-else>
-      <div class="relative px-4 pb-6 pt-5" :style="{ backgroundColor: heroColor }">
+      <div class="md:mx-auto md:flex md:w-full md:max-w-6xl md:items-start md:gap-10 md:px-8 md:py-8">
+        <div
+          class="relative px-4 pb-6 pt-5 md:sticky md:top-6 md:w-2/5 md:shrink-0 md:rounded-3xl md:px-8 md:py-8"
+          :style="{ backgroundColor: heroColor }"
+        >
         <div class="flex items-center justify-between">
           <button
             type="button"
@@ -135,7 +139,7 @@ const displayedStats = computed(() => (pokemon.value?.stats ?? []).filter((s) =>
         </div>
       </div>
 
-      <div class="flex-1 space-y-6 px-5 py-6">
+      <div class="flex-1 space-y-6 px-5 py-6 md:px-0 md:py-0">
         <div class="grid grid-cols-2 gap-4">
           <div class="rounded-2xl bg-gray-50 p-4 text-center">
             <p class="text-[11px] font-medium uppercase tracking-wide text-gray-400">Peso</p>
@@ -182,6 +186,7 @@ const displayedStats = computed(() => (pokemon.value?.stats ?? []).filter((s) =>
             <TypeBadge v-for="type in pokemon.weaknesses" :key="type" :type="type" size="sm" />
           </div>
         </div>
+      </div>
       </div>
     </template>
   </div>

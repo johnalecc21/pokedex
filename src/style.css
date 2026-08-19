@@ -23,14 +23,20 @@ body {
 }
 
 #app {
-  max-width: 430px;
-  margin: 0 auto;
   min-height: 100dvh;
   background-color: #ffffff;
   position: relative;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Below md, the app keeps the original mobile "card" presentation. */
+@media (max-width: 767px) {
+  #app {
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+  }
 }
 
 /* Hide scrollbar on the list while keeping it scrollable */

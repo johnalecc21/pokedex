@@ -14,11 +14,13 @@ function close(): void {
     <Transition name="fade">
       <div
         v-if="modelValue"
-        class="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
+        class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 md:items-center md:p-4"
         @click.self="close"
       >
         <Transition name="slide-up" appear>
-          <div class="max-h-[85vh] w-full max-w-app overflow-y-auto rounded-t-3xl bg-white p-5 pb-8">
+          <div
+            class="max-h-[85vh] w-full max-w-app overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 md:max-w-md md:rounded-3xl md:pb-5"
+          >
             <div class="mb-4 flex items-center justify-between">
               <h2 v-if="title" class="text-lg font-semibold text-gray-900">{{ title }}</h2>
               <button

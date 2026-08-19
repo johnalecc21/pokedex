@@ -55,9 +55,11 @@ function setSentinelRef(el: Element | ComponentPublicInstance | null): void {
     </template>
   </EmptyState>
 
-  <div v-else class="flex flex-1 flex-col gap-3 p-4">
-    <PokemonCard v-for="item in items" :key="item.id" :pokemon="item" />
-    <div :ref="setSentinelRef" class="h-1 w-full" aria-hidden="true" />
+  <div v-else class="flex-1 p-4 md:p-6">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      <PokemonCard v-for="item in items" :key="item.id" :pokemon="item" />
+      <div :ref="setSentinelRef" class="col-span-full h-1 w-full" aria-hidden="true" />
+    </div>
     <div v-if="loading" class="flex justify-center py-4">
       <PokeballSpinner :size="32" />
     </div>

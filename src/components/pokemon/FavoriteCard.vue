@@ -27,11 +27,22 @@ function handleClick(event: MouseEvent): void {
   <div class="relative overflow-hidden rounded-2xl">
     <button
       type="button"
-      class="absolute inset-y-0 right-0 flex w-20 items-center justify-center bg-red-500 text-white"
+      class="absolute inset-y-0 right-0 flex w-20 items-center justify-center bg-red-500 text-white md:hidden"
       aria-label="Eliminar de favoritos"
       @click="remove"
     >
       <Trash2 :size="20" />
+    </button>
+
+    <!-- Swiping to reveal delete isn't a discoverable desktop pattern, so md+
+         gets an always-visible corner button instead (mobile keeps the swipe). -->
+    <button
+      type="button"
+      class="absolute right-3 top-3 z-10 hidden rounded-full bg-white/70 p-1.5 text-gray-500 transition hover:bg-red-500 hover:text-white md:flex"
+      aria-label="Eliminar de favoritos"
+      @click="remove"
+    >
+      <Trash2 :size="16" />
     </button>
 
     <RouterLink

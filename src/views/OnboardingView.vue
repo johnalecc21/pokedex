@@ -49,7 +49,7 @@ function next(): void {
 
 <template>
   <div class="flex flex-1 flex-col justify-between bg-white px-8 pb-10 pt-16">
-    <div class="flex flex-1 flex-col items-center justify-center text-center">
+    <div class="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center text-center">
       <div class="mb-10 flex h-40 w-40 items-center justify-center rounded-full bg-brand/10">
         <component :is="current.icon" :size="64" class="text-brand" :stroke-width="1.5" />
       </div>
@@ -57,7 +57,7 @@ function next(): void {
       <p class="mt-3 text-sm leading-relaxed text-gray-400">{{ current.subtitle }}</p>
     </div>
 
-    <div class="flex flex-col items-center gap-6">
+    <div class="mx-auto flex w-full max-w-md flex-col items-center gap-6">
       <div class="flex items-center gap-2">
         <span
           v-for="(slide, index) in slides"
